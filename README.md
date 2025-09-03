@@ -1,5 +1,5 @@
-# Poo_python
-🚀 Este repositorio contiene todos los recursos usados para la capacitacion Poo en python
+# Programacion Orientada a Obejetos Python
+🚀 Este repositorio contiene todos los recursos usados para la capacitacion Programacion Orientada a Obejetos en python
 
 # Referencias
 - 🔗 [Python_3_Object-Oriented_Programming_.pdf](https://dn721806.ca.archive.org/0/items/python_ebooks_2020/Python_3_Object-Oriented_Programming_(en).pdf "pdf")
