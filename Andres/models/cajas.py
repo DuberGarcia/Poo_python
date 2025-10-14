@@ -1,6 +1,6 @@
 
 import datetime
-from models.servicios_asociados import Cuenta
+from models.servicios_asociados import Cuenta, RegistroExtractoCuenta
 from models.parametricas import TipoFormasPago, TipoTransaccion, FORMAS_PAGO_POR_PROCESO, ProcesoSistema
 
 class Caja:
@@ -51,6 +51,9 @@ class MovimientoCaja:
                 raise ValueError(f"No se ha inicializado el registro diario para la fecha {fecha_hoy}.")
             
             caja.transacciones_por_dia[fecha_hoy].registrar_movimiento(self)
+
+            extracto = RegistroExtractoCuenta(fecha_hoy, tipo_transaccion, self.valor_transaccion)
+            cuenta.afecta_extracto(extracto)
 
         else:
             raise ValueError("Transacción rechazada: forma de pago no permitida.")

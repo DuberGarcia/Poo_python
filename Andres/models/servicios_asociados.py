@@ -1,6 +1,7 @@
 from datetime import date
+import datetime
 from models.asociados import Asociado
-from models.parametricas import TipoFormulario, TiposServicios
+from models.parametricas import TipoFormulario, TipoTransaccion, TiposServicios
 from models.servicios import Servicio
 
 SERVICIOS_POR_TIPO_ASOCIADO: dict[TipoFormulario, list[TiposServicios]] = {
@@ -22,6 +23,14 @@ SERVICIOS_POR_TIPO_ASOCIADO: dict[TipoFormulario, list[TiposServicios]] = {
     ]
 }
 
+class RegistroExtractoCuenta:
+    def __init__(self, fecha: datetime.date, tipo_transaccion: TipoTransaccion, valor: float):
+        self.fecha = fecha
+        self.tipo_transaccion = tipo_transaccion
+        self.valor = valor
+
+    def __str__(self):
+        return f" {self.fecha} | {self.tipo_transaccion.name} | ${self.valor} "
 class Cuenta:
     def __init__(self, servicio: Servicio, asociado: Asociado):
 
@@ -34,6 +43,7 @@ class Cuenta:
         self.saldoXExtracto = 0
         self.fecha_apertura = date.today()
         self.numero_cuenta = self.crear_numero_cuenta()
+        self.extracto: list[RegistroExtractoCuenta] = []
 
     def permitir_servicio(self, asociado, servicio) -> bool:
         return servicio in SERVICIOS_POR_TIPO_ASOCIADO.get(asociado.tipo_formulario, [])
@@ -59,5 +69,20 @@ class Cuenta:
             raise ValueError("Fondos insuficientes para realizar el retiro.")
         self.saldo -= monto
 
+    def afecta_extracto(self, registro: RegistroExtractoCuenta):
+        self.extracto.append(registro)
+
+    def ver_extracto(self):
+        if not self.extracto:
+            return f"No hay movimientos registrados en el extracto de la cuenta {self.numero_cuenta}."
+
+        resultado = [f"Extracto de la cuenta {self.servicio.tipo_servicio.name} - {self.numero_cuenta} :"]
+
+        for r in self.extracto:
+            resultado.append(str(r))
+        return "\n".join(resultado)
+
+
     def __str__(self):
         return f"CuentaServicio(numero_cuenta={self.numero_cuenta}, servicio={self.servicio}, saldo={self.saldo}, fecha_apertura={self.fecha_apertura})"
+

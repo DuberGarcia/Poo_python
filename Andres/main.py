@@ -30,8 +30,6 @@ abonos = [
         ]
 transaccionCaja = MovimientoCaja(cajaBarranca, cuentaAhorros, TipoTransaccion.CONSIGNACION, abonos)
 
-
-
 abonos = [MovimientoCajaFormaPago(TipoFormasPago.EFECTIVO, 1)]
 transaccionCaja = MovimientoCaja(cajaBarranca, cuentaAhorros, TipoTransaccion.RETIRO, abonos)
 
@@ -40,3 +38,5 @@ registro_diario = cajaBarranca.transacciones_por_dia.get(fecha_hoy)
 
 print(registro_diario)
 print(registro_diario.ver_movimientos())
+
+print(cuentaAhorros.ver_extracto())
